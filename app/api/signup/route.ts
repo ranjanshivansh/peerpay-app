@@ -11,7 +11,7 @@ export async function POST(request:Request){
         const body=await request.json();
         const parsed=signUpSchema.safeParse(body);
         if(!parsed.success){
-            throw Response.json(
+            return  NextResponse.json(
                 {
                     success:false,
                     errors:parsed.error.flatten(),
