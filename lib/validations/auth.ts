@@ -16,3 +16,9 @@ export  const signInSchema=z.object({
     email:z.email("Invalid email address"),
     password:z.string().min(1,"Password is required")
 })
+
+export const transferSchema=z.object({
+    email:z.string().email("Invalid email address"),
+    amount:z.coerce.number().positive().multipleOf(0.01).max(3000),
+    note:z.string().max(200).optional()
+})

@@ -46,7 +46,7 @@ export const verificationTokens = pgTable("verification_tokens",{
 export const wallets = pgTable("wallets", {
   id: uuid("id").defaultRandom().primaryKey(),
   userId: uuid("user_id").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
-  balance: numeric("balance", { precision: 12, scale: 2 }).notNull().default("500.00"),
+  balance: numeric("balance", { precision: 12, scale: 2 }).notNull().default("2000.00"),
   currency: text("currency").notNull().default("INR"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

@@ -14,14 +14,13 @@ export async function POST(request:Request){
             return  NextResponse.json(
                 {
                     success:false,
-                    errors:parsed.error.flatten(),
+                    error:parsed.error.flatten(),
                 },
                 {status:400}
             )
         }
          const {name,email,password}=parsed.data;
          const existingUser=await db.query.users.findFirst({where: eq(users.email,email),});
-
         if(existingUser){
             return NextResponse.json(
                 {error:"User already exists"},

@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { signOut } from "next-auth/react";
+import { useRouter } from "next/router";
+import LogOutButton from "./LogOutButton";
 
 export default function TransactionLayout({
   children,
@@ -10,7 +13,6 @@ export default function TransactionLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-
   const navItems = [
     { name: "Dashboard", href: "/dashboard", icon: "📊" },
     { name: "Transactions", href: "/transactions", icon: "💳" },
@@ -43,9 +45,7 @@ export default function TransactionLayout({
                   <span className="text-blue-600 font-semibold">SR</span>
                 </div>
               </div>
-              <Button variant="outline" size="sm">
-                Logout
-              </Button>
+              <LogOutButton/>
             </div>
           </div>
         </div>
